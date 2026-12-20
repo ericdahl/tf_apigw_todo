@@ -13,7 +13,7 @@ resource "aws_s3_bucket_public_access_block" "www" {
   restrict_public_buckets = true
 }
 
-resource "aws_s3_bucket_object" "www_html" {
+resource "aws_s3_object" "www_html" {
   for_each = fileset("${path.module}/www/dist", "**/*.html")
 
   bucket = aws_s3_bucket.www.bucket
@@ -24,7 +24,7 @@ resource "aws_s3_bucket_object" "www_html" {
   content_type = "text/html"
 }
 
-resource "aws_s3_bucket_object" "www_js" {
+resource "aws_s3_object" "www_js" {
   for_each = fileset("${path.module}/www/dist", "**/*.js")
 
   bucket = aws_s3_bucket.www.bucket
@@ -35,7 +35,7 @@ resource "aws_s3_bucket_object" "www_js" {
   content_type = "application/json"
 }
 
-resource "aws_s3_bucket_object" "www_css" {
+resource "aws_s3_object" "www_css" {
   for_each = fileset("${path.module}/www/dist", "**/*.css")
 
   bucket = aws_s3_bucket.www.bucket
