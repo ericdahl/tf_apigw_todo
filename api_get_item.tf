@@ -19,7 +19,7 @@ resource "aws_lambda_function" "items_get_item" {
   function_name = "items-get-item"
   handler       = "main.handler"
   role          = aws_iam_role.lambda.arn
-  runtime       = "python3.8"
+  runtime       = "python3.13"
 
   filename         = "${path.module}/lambda/items/target/get/item.zip"
   source_code_hash = filebase64sha256("${path.module}/lambda/items/target/get/item.zip")
